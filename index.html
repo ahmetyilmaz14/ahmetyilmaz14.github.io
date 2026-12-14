@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+<!--
+  Personal research page: one file, no frameworks, nothing loaded from other sites.
+
+  Files that sit next to this one in your repository:
+    index.html      this page
+    cv.pdf          your CV (to update it, upload a new file with the same name)
+    photo.jpg       optional portrait, roughly 4:5, at least 400 px wide
+    papers/         paper PDFs, linked below as papers/your-file.pdf
+    slides/         optional slide PDFs
+
+  To change the colour of every link, edit --accent below.
+-->
+
+<title>Ahmet Surname</title>
+<meta name="description" content="Ahmet Surname, graduate student in economics working on labor markets and long-term care.">
+
+<!-- How the link looks when shared on LinkedIn, Slack or WhatsApp. Use full URLs. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmet Surname">
+<meta property="og:description" content="Graduate student in economics working on labor markets and long-term care.">
+<meta property="og:url" content="https://USERNAME.github.io/">
+<meta property="og:image" content="https://USERNAME.github.io/photo.jpg">
+
+<!-- Tab icon: your initial on a green square, drawn here so there is no icon file. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d5c52'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Charter,Georgia,serif' font-weight='700' font-size='40' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --paper:  #ffffff;
+    --ink:    #1c2024;
+    --muted:  #5d6268;
+    --accent: #1d5c52;   /* links */
+    --line:   #e3e6e8;
+    /* Charter ships with every Mac and iPhone; Sitka and Cambria cover Windows. */
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:  #15181c;
+      --ink:    #e6e8ea;
+      --muted:  #a0a7ad;
+      --accent: #7fc6b8;
+      --line:   #2b3036;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 51rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 9vh, 6rem) 2rem 4rem;
+  }
+
+  /* Every block is a row of two columns: a narrow margin that holds the
+     photo and the section names, and a text column for everything else. */
+  .row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 36rem);
+    column-gap: 2.5rem;
+  }
+  .row + .row { margin-top: 3.5rem; }
+  .side { grid-column: 1; }
+  .text { grid-column: 2; }
+
+  p { margin: 0; text-wrap: pretty; }
+
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  /* Header */
+  .portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  h1 {
+    margin: -0.2em 0 0.4rem;
+    font-size: clamp(2.25rem, 4.5vw + 1rem, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .position { color: var(--muted); }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+    margin-top: 0.9rem;
+  }
+  .bio { margin-top: 1.9rem; font-size: 1.25rem; line-height: 1.6; }
+  .bio p + p { margin-top: 0.9rem; }
+
+  /* Sections */
+  h2 {
+    margin: 0;
+    padding-top: 0.05rem;
+    font-size: 1.0625rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+  .entry + .entry { margin-top: 1.75rem; }
+  h3 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+  .meta { margin-top: 0.15rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+  .actions { margin-top: 0.35rem; font-size: 1rem; line-height: 1.5; }
+  .actions > a { margin-right: 1.1rem; }
+
+  /* Abstracts use the browser's own <details> element: no JavaScript. */
+  details { display: inline; }
+  summary {
+    display: inline;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  summary:hover { text-decoration-color: currentColor; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.38em;
+    height: 0.38em;
+    margin-right: 0.45em;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    vertical-align: middle;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+  details[open] > summary::before { transform: translateY(-0.12em) rotate(45deg); }
+  details > p {
+    margin: 0.75rem 0 0.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+    color: var(--ink);
+  }
+
+  footer { font-size: 0.9375rem; color: var(--muted); }
+  .row + footer.row { margin-top: 4.5rem; }
+
+  /* Phones and narrow windows: one column, photo above the name. */
+  @media (max-width: 42em) {
+    main { padding: 2.5rem 1.25rem 3rem; }
+    body { font-size: 1.0625rem; }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .side, .text { grid-column: 1; }
+    .portrait { width: 5.5rem; margin-bottom: 1.4rem; }
+    h1 { margin-top: 0; }
+    h2 { margin-bottom: 0.85rem; }
+    .row + .row { margin-top: 2.75rem; }
+    .row + footer.row { margin-top: 3.25rem; }
+    .bio { font-size: 1.125rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::before { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<main>
+
+  <!-- ========== Header ========== -->
+  <header class="row">
+    <div class="side">
+      <!-- If photo.jpg is missing, the image removes itself and this space stays empty. -->
+      <img class="portrait" src="photo.jpg" alt="Portrait of Ahmet Surname" onerror="this.remove()">
+    </div>
+    <div class="text">
+      <h1>Ahmet Surname</h1>
+      <p class="position">Graduate student in economics, University Name</p>
+      <!-- Bots collect mailto links. If spam becomes a problem, write the address as plain text instead. -->
+      <p class="contact">
+        <a href="mailto:you@university.edu">Email</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a>
+        <a href="https://github.com/USERNAME">GitHub</a>
+        <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
+      </p>
+      <div class="bio">
+        <p>I study labor markets and long-term care, with a focus on the care workforce: who provides care, and whether supply keeps pace as populations age. My work combines applied econometrics with administrative and survey data.</p>
+        <p>Alongside my studies, I work with the World Bank on long-term care and labor market projects in Europe and Central Asia.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== Working papers ==========
+       One <article> per paper: copy a block to add a paper, delete one to remove it.
+       Ways to write the line under the title:
+         With Coauthor Name. Draft, March 2027.
+         Revise and resubmit, <i>Journal Name</i>.
+         <i>Journal Name</i>, 2027, 12(3): 45-67.
+       Once something is published, add a "Publications" section above this one with the same markup. -->
+  <section class="row" aria-labelledby="papers">
+    <h2 class="side" id="papers">Working papers</h2>
+    <div class="text">
+
+      <article class="entry">
+        <h3><a href="papers/thesis.pdf">Title of Your Thesis or Lead Paper</a></h3>
+        <p class="meta">MSc thesis, University Name, 2026.</p>
+        <div class="actions">
+          <a href="papers/thesis.pdf">PDF</a>
+          <a href="slides/thesis.pdf">Slides</a>
+          <a href="https://github.com/USERNAME/thesis">Code</a>
+          <details>
+            <summary>Abstract</summary>
+            <p>Three or four sentences: the question, the data and research design, and the main finding with a number attached. Lead with the result, because this paragraph is where readers decide whether to open the PDF.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3><a href="papers/paper-2.pdf">Second Paper Title: A Subtitle That Says What You Find</a></h3>
+        <p class="meta">With <a href="https://example.com">Coauthor One</a> and Coauthor Two. Draft, December 2026.</p>
+        <div class="actions">
+          <a href="papers/paper-2.pdf">PDF</a>
+          <details>
+            <summary>Abstract</summary>
+            <p>This paper asks [question]. Using [data] and [research design], we find that [main result, with a number]. The finding matters for [policy or theory] because [one clause].</p>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== Work in progress ========== -->
+  <section class="row" aria-labelledby="wip">
+    <h2 class="side" id="wip">Work in progress</h2>
+    <div class="text">
+      <article class="entry">
+        <h3>Project Title</h3>
+        <p class="meta">With Coauthor Name.</p>
+      </article>
+      <article class="entry">
+        <h3>Another Project Title</h3>
+        <p class="meta">With Coauthor One and Coauthor Two.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== Policy work ==========
+       List only documents that are already public. -->
+  <section class="row" aria-labelledby="policy">
+    <h2 class="side" id="policy">Policy work</h2>
+    <div class="text">
+      <article class="entry">
+        <h3><a href="https://example.com/report">Report Title</a></h3>
+        <p class="meta">World Bank, 2026. Background paper.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== Teaching (delete any section you don't need) ========== -->
+  <section class="row" aria-labelledby="teaching">
+    <h2 class="side" id="teaching">Teaching</h2>
+    <div class="text">
+      <article class="entry">
+        <h3>Teaching assistant, Course Name</h3>
+        <p class="meta">University Name, fall 2026.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="row">
+    <p class="text">Last updated December 2026</p>
+  </footer>
+
+</main>
+</body>
+</html>
